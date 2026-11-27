@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Bloomboard, a pastel job application tracker.">
+    <title>Bloomboard | Job Application Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="layout">
+        <aside class="sidebar">
+            <a class="brand" href="#"><span class="brand-icon">✿</span>bloomboard<span class="heart">♡</span></a>
+            <div class="side-label">WORKSPACE</div>
+            <a class="side-link active" href="#overview">▦ &nbsp; Overview</a>
+            <a class="side-link" href="#applications">▤ &nbsp; Applications</a>
+            <div class="side-note">
+                <div>✿</div><b>Little steps count.</b>
+                <p>Every application is progress. Keep going at your own pace.</p>
+            </div>
+            <div class="side-bottom"><span><i></i> Saved on this device</span><small>BLOOMBOARD · DEMO 1.0</small></div>
+        </aside>
+        <main>
+            <header class="topbar">
+                <div>Workspace <span>/</span> <b>Overview</b></div>
+                <div class="top-right"><span id="today">✧ Your job hunt, organized</span><b class="mini-avatar">m.</b>
+                </div>
+            </header>
+            <section class="welcome" id="overview">
+                <div>
+                    <div class="eyebrow"><i></i> YOUR LITTLE CAREER CORNER</div>
+                    <h1>Let's make things <em>bloom.</em> <span>✧</span></h1>
+                    <p>A little space to keep track of opportunities, follow-ups, and new beginnings.</p>
+                </div><button class="primary" id="addOpen">＋ Add application</button>
+            </section>
+            <section class="stats">
+                <article>
+                    <div>Total applications <b class="stat-icon">▤</b></div><strong id="total">0</strong><small>Every
+                        step moves you forward ♡</small>
+                </article>
+                <article>
+                    <div>Interviews <b class="stat-icon pink">☏</b></div><strong
+                        id="interviews">0</strong><small>Conversations in progress</small>
+                </article>
+                <article>
+                    <div>Offers received <b class="stat-icon green">✧</b></div><strong
+                        id="offers">0</strong><small>Here's to good news!</small>
+                </article>
+                <article>
+                    <div>Awaiting response <b class="stat-icon gold">◷</b></div><strong
+                        id="pending">0</strong><small>Patience, one day at a time</small>
+                </article>
+            </section>
+            <section class="panel" id="applications">
+                <div class="panel-head">
+                    <div><label>YOUR OPPORTUNITIES</label>
+                        <h2>Application tracker <span>♡</span></h2>
+                        <p>Keep all your job applications in one happy place.</p>
+                    </div><button class="secondary" id="export">↧ Export CSV</button>
+                </div>
+                <div class="toolbar"><label class="search">⌕ <input id="search" type="search"
+                            placeholder="Search company or position..."></label>
+                    <select id="filter">
+                        <option>All statuses</option>
+                        <option>Applied</option>
+                        <option>Interview</option>
+                        <option>Assessment</option>
+                        <option>Offer</option>
+                        <option>Rejected</option>
+                    </select>
+                    <select id="sort">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="company">Company A–Z</option>
+                    </select>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>COMPANY & POSITION</th>
+                                <th>DATE APPLIED</th>
+                                <th>SALARY / RATE</th>
+                                <th>STATUS</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+                <div class="empty" id="empty">
+                    <div>✿</div>
+                    <h3>No applications found</h3>
+                    <p>Try another search, or add your first opportunity.</p><button class="primary" id="emptyAdd">＋ Add
+                        an application</button>
+                </div>
+                <footer class="table-foot"><span id="count">Showing 0 applications</span><span>Made with <b>♡</b> and a
+                        little JavaScript</span></footer>
+            </section>
+            <footer class="page-foot"><span>Bloomboard © <span id="year"></span></span><span>Small steps. Soft starts.
+                    Big possibilities. ✧</span></footer>
+        </main>
+    </div>
+    <div class="backdrop" id="backdrop" hidden>
+        <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <div><label> A NEW OPPORTUNITY</label>
+                    <h2 id="modalTitle">Add an application <span>✿</span></h2>
+                    <p>Every new beginning starts somewhere.</p>
+                </div><button class="x" id="close" aria-label="Close">×</button>
+            </div>
+            <form id="form"><input type="hidden" id="editId">
+                <label>Company name <i>*</i><input id="company" required maxlength="70"
+                        placeholder="e.g. Acme Studio"></label>
+                <label>Job position <i>*</i><input id="position" required maxlength="90"
+                        placeholder="e.g. Junior QA Tester"></label>
+                <div class="two"><label>Date applied <i>*</i><input id="date" type="date" required></label><label>Salary
+                        / hourly rate<input id="salary" maxlength="40" placeholder="e.g. $4/hour"></label></div>
+                <div class="two"><label>Application status<select id="status">
+                            <option>Applied</option>
+                            <option>Interview</option>
+                            <option>Assessment</option>
+                            <option>Offer</option>
+                            <option>Rejected</option>
+                        </select></label><label>Job link<input id="link" type="url" placeholder="https://..."></label>
+                </div>
+                <label>Notes<textarea id="notes" rows="3" maxlength="500"
+                        placeholder="Contact person, follow-up date, reminders..."></textarea></label>
+                <div class="actions"><button type="button" class="secondary" id="cancel">Cancel</button><button
+                        class="primary" type="submit">Save application ♡</button></div>
+            </form>
+        </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
